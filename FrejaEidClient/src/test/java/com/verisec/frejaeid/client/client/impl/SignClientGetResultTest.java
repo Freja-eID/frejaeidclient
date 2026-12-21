@@ -126,6 +126,9 @@ public class SignClientGetResultTest {
         assertEquals(TransactionStatus.STARTED, response.getStatus());
         assertEquals(SIGN_DETAILS, response.getDetails());
         assertEquals(REQUESTED_ATTRIBUTES, response.getRequestedAttributes());
+        assertNull(response.getRequestedAttributes().getDocument().getNationality());
+        assertNull(response.getRequestedAttributes().getDocumentInfoWithPdf().getNationality());
+        assertNull(response.getRequestedAttributes().getChildrenDocumentInfoWithPdf().get(0).getNationality());
         assertEquals(FREJA_COOKIE, response.getFrejaCookie());
     }
 
