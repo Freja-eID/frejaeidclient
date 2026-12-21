@@ -6,6 +6,7 @@ import com.verisec.frejaeid.client.beans.general.AddressInfo;
 import com.verisec.frejaeid.client.beans.general.Email;
 import com.verisec.frejaeid.client.beans.general.PhoneNumberInfo;
 import com.verisec.frejaeid.client.beans.general.DocumentInfo;
+import com.verisec.frejaeid.client.beans.general.DocumentInfoWithPdf;
 import com.verisec.frejaeid.client.beans.covidcertificate.CovidCertificates;
 
 import java.util.HashMap;
@@ -129,7 +130,8 @@ public enum AttributeToReturn {
      */
     PHOTO("PHOTO"),
     /**
-     * Data about the user's document returned as {@linkplain DocumentInfo}
+     * Data about the user's document returned as {@linkplain DocumentInfo}.
+     * Swedish national IDs may include {@link DocumentInfo#getNationality() nationality}.
      * Document can be requested only for
      * {@linkplain MinRegistrationLevel#EXTENDED} and
      * {@linkplain MinRegistrationLevel#PLUS}.
@@ -153,6 +155,8 @@ public enum AttributeToReturn {
     COVID_CERTIFICATES("COVID_CERTIFICATES"),
     /**
      * Data about the user's document and accompanying PDF file as a Base64-encoded String.
+     * Swedish national IDs may include {@link DocumentInfoWithPdf#getNationality() nationality}
+     * in the document data.
      * Document with PDF can be requested only for
      * {@linkplain MinRegistrationLevel#EXTENDED} and
      * {@linkplain MinRegistrationLevel#PLUS}.
